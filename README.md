@@ -1,0 +1,18 @@
+-- ==============================================================
+-- README / HOW TO TEST
+-- ==============================================================
+-- 1. Save this file as car_booking_system_full.sql
+-- 2. Run:   mysql -u root -p < car_booking_system_full.sql
+-- 3. Add a booking safely:
+--      CALL CreateBookingSafe(1,1,'2025-10-01','2025-10-03',8000);
+-- 4. Confirm the booking:
+--      UPDATE Bookings SET status_id =
+--          (SELECT status_id FROM BookingStatuses WHERE code='confirmed')
+--      WHERE booking_id=1;
+--    -> Trigger will set the car status to 'booked'.
+-- 5. Cancel the booking:
+--      UPDATE Bookings SET status_id =
+--          (SELECT status_id FROM BookingStatuses WHERE code='cancelled')
+--      WHERE booking_id=1;
+--    -> Trigger will set the car status back to 'available'.
+-- ==============================================================
